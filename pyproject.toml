@@ -1,0 +1,60 @@
+[project]
+name = "thetul"
+version = "0.1.0"
+description = "Ancestry for Narratives — origin tracing, lineage, and monitoring for claims and stories"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "The Túl Project", email = "contact@example.com"}
+]
+dependencies = [
+    "typer[all]>=0.12",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "httpx>=0.27",
+    "waybackpy>=3.0",           # Strong Wayback Machine client
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "python-dateutil>=2.9",
+    "sqlite-utils>=3.36",       # Lightweight DB helpers for early phases
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+embeddings = [
+    "sentence-transformers>=3.0",
+    "torch>=2.3; platform_system != 'Darwin' or platform_machine != 'arm64'",  # careful on Apple Silicon
+]
+full = [
+    "playwright>=1.44",         # For later screenshot + JS-heavy capture
+]
+
+[project.scripts]
+tul = "thetul.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thetul"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
